@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/*
+ * GuestCut design tokens
+ * Tone: greige wedding paper (ref 1) + glassy pill controls and rounded photo cards (ref 2)
+ */
+@theme inline {
+  --color-paper: #e8e4dd;
+  --color-paper-2: #f6f4f0;
+  --color-ink: #1b1a18;
+  --color-mute: #77726a;
+  --color-line: #d6d0c6;
+  --color-night: #141311;
+  --color-clay: #b4532f;
+
+  --font-sans: var(--font-noto-sans-kr), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), var(--font-noto-serif-kr), serif;
+  --font-serif-kr: var(--font-noto-serif-kr), serif;
+  --font-script: var(--font-pinyon), cursive;
+
+  --radius-card: 28px;
+  --radius-phone: 36px;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility glass {
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility glass-dark {
+  background: rgb(20 19 17 / 0.42);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility pill-label {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 2px 14px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes heartpop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
